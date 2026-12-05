@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canlı teknisyen ekranı · Pompa Dedektifi</title>
+<link rel="icon" href="/simge.svg" type="image/svg+xml">
+<style>
+  :root{--gece:#0B1420;--kart:#0f1b2b;--cizgi:#2A3B4E;--beyaz:#EDF2F5;--metin:#B3C5D1;--soluk:#7f93a3;--camgobegi:#5CD6F0;--kehribar:#FFB85C}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--gece);color:var(--beyaz);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  body{min-height:100svh;background:radial-gradient(120% 60% at 50% 0%,#16304a 0%,var(--gece) 60%)}
+  main{max-width:680px;margin:0 auto;padding:40px 20px}
+  .ust{font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--camgobegi);text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:clamp(30px,8vw,44px);line-height:1.1;margin:0 0 14px}
+  p{font-size:17px;line-height:1.5;color:var(--metin);margin:0 0 14px}
+  .durum{margin:22px 0;padding:16px;border-radius:12px;background:var(--kart);border:1px solid var(--cizgi);font-size:17px}
+  .durum b{color:var(--beyaz)}
+  a.dugme{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;padding:12px 18px;border-radius:14px;border:1px solid var(--camgobegi);color:var(--camgobegi);font-size:18px;font-weight:600;text-decoration:none}
+  a.ana{background:var(--camgobegi);color:#06202a;border:none}
+  .not{font-size:14px;color:var(--soluk)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <p class="ust" lang="en">Pumping Lemma · Water AI Hackathon 2026</p>
+  <h1>Canlı teknisyen ekranı</h1>
+  <p>Dijital ikizin tamamı: teknisyen ekranı, vana sihirbazı, sakinler, pompa, filo, su karnesi ve sunum modu. Kaçak açabilir, yağmur yağdırabilir, vana kapatabilirsiniz.</p>
+  <p class="not">Canlı ikiz takımımızın bilgisayarında çalışır. Ekranı aynı anda açan herkes aynı binayı görür. En iyi görünüm için bilgisayardan açın.</p>
+  <div class="durum" id="durum">Bağlantı deneniyor…</div>
+  <div id="kapali" hidden>
+    <a class="dugme ana" href="/sunum.html?kayit=1">Kayıtlı sahneleri izle</a>
+    <a class="dugme" href="/site/">Web sitemiz</a>
+    <a class="dugme" href="https://github.com/pumping-lemma-team/pompa-dedektifi">Kaynak kod ve kurulum</a>
+    <a class="dugme" id="yineDene" href="#" hidden>Canlı adresi yine de dene</a>
+  </div>
+</main>
+<script>
+(async function () {
+  var durum = document.getElementById('durum'), kapali = document.getElementById('kapali');
+  function kapaliGoster(adres) {
+    durum.innerHTML = '<b>Canlı ikiz şu an kapalı.</b> Aynı ekranları kayıttan izleyebilirsiniz.';
+    kapali.hidden = false;
+    if (adres) { var y = document.getElementById('yineDene'); y.href = adres; y.hidden = false; }
+  }
+  var adres = '';
+  try {
+    var r = await fetch('/canli.json?t=' + Date.now(), {cache: 'no-store'});
+    adres = ((await r.json()).adres || '').trim().replace(/\/+$/, '');
+  } catch (e) { adres = ''; }
+  if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(adres)) { kapaliGoster(''); return; }
+  var bitti = false, img = new Image();
+  var zaman = setTimeout(function () { if (!bitti) { bitti = true; kapaliGoster(adres); } }, 9000);
+  img.onload = function () { if (bitti) return; bitti = true; clearTimeout(zaman); durum.innerHTML = '<b>Canlı ikiz açık.</b> Yönlendiriliyorsunuz…'; location.replace(adres + '/'); };
+  img.onerror = function () { if (bitti) return; bitti = true; clearTimeout(zaman); kapaliGoster(adres); };
+  img.src = adres + '/simge.svg?t=' + Date.now();
+})();
+</script>
+</body>
+</html>
