@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pompa Dedektifi · Pumping Lemma</title>
+<meta name="description" content="Kaçağın katını, duvar kırmadan buluyoruz. Dijital ikizimizde kaydedilmiş sahneleri telefonunuzdan izleyin.">
+<meta property="og:title" content="Pompa Dedektifi · Pumping Lemma">
+<meta property="og:description" content="Kaçağın katını, duvar kırmadan buluyoruz. Dijital ikizimizdeki 9 sahneyi izleyin.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B1420">
+<link rel="icon" href="/simge.svg" type="image/svg+xml">
+<style>
+  :root{--gece:#0B1420;--gece2:#122133;--kart:#0f1b2b;--cizgi:#2A3B4E;--beyaz:#EDF2F5;--metin:#B3C5D1;--soluk:#7f93a3;--camgobegi:#5CD6F0;--kehribar:#FFB85C}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--gece);color:var(--beyaz);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+  body{min-height:100svh;background:radial-gradient(120% 60% at 50% 0%,#16304a 0%,var(--gece) 60%)}
+  main{max-width:720px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+  .ust{font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--camgobegi);text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:clamp(34px,9vw,52px);line-height:1.05;margin:0 0 10px;letter-spacing:-.01em}
+  .slogan{font-size:clamp(19px,5vw,24px);line-height:1.3;color:var(--beyaz);margin:0 0 18px}
+  .aciklama{font-size:17px;line-height:1.5;color:var(--metin);margin:0 0 6px}
+  .not{font-size:14px;line-height:1.45;color:var(--soluk);margin:0 0 24px}
+  .ana{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:16px 20px;border-radius:14px;background:var(--camgobegi);color:#06202a;font-size:20px;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(92,214,240,.25)}
+  .ana:active{transform:scale(.99)}
+  h2{font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--metin);margin:32px 0 12px}
+  .sahneler{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:560px){.sahneler{grid-template-columns:1fr 1fr}}
+  .sahneler a{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:12px;background:var(--kart);border:1px solid var(--cizgi);color:var(--beyaz);text-decoration:none}
+  .sahneler a:active{border-color:var(--camgobegi)}
+  .no{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--gece2);border:1px solid var(--cizgi);color:var(--camgobegi);font-weight:700;font-variant-numeric:tabular-nums}
+  .ad{font-size:17px;font-weight:600;line-height:1.25}
+  .alt{display:block;font-size:14px;font-weight:400;color:var(--soluk);margin-top:2px}
+  .rozet{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(255,184,92,.16);color:var(--kehribar);font-size:12px;font-weight:700;vertical-align:2px}
+  .ikinci{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:28px;padding:14px 20px;border-radius:14px;border:1px solid var(--camgobegi);color:var(--camgobegi);font-size:18px;font-weight:600;text-decoration:none}
+  .bilgi{margin-top:28px;padding:16px;border-radius:12px;background:rgba(15,27,43,.7);border-left:3px solid var(--kehribar);font-size:15px;line-height:1.5;color:var(--metin)}
+  footer{margin-top:32px;font-size:13px;color:var(--soluk);text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <p class="ust">Pumping Lemma · Water AI Hackathon 2026</p>
+  <h1>Pompa Dedektifi</h1>
+  <p class="slogan">Kaçağın katını, duvar kırmadan buluyoruz.</p>
+  <p class="aciklama">Dijital ikizimizde kaydedilmiş sahneleri izleyin. Her sahne bir binanın bir gecesini adım adım anlatır.</p>
+  <p class="not">Simülasyon kaydıdır; gerçek bina verisi değildir.</p>
+
+  <a class="ana" href="/sunum.html?kayit=1">▶&nbsp; Sahneleri izle</a>
+
+  <h2>9 sahne</h2>
+  <ul class="sahneler">
+    <li><a href="/sunum.html?kayit=1"><span class="no">1</span><span class="ad">Gizli kat kaçağı<span class="rozet">Buradan başlayın</span><span class="alt">Duvar içindeki kaçağın katı gece bulunur</span></span></a></li>
+    <li><a href="/sunum.html?kayit=2"><span class="no">2</span><span class="ad">Yağmur tuzağı<span class="alt">Yapay zekâ yağmuru kaçak sanmaz</span></span></a></li>
+    <li><a href="/sunum.html?kayit=3"><span class="no">3</span><span class="ad">Depo taşması<span class="alt">Takılan şamandıra fark edilir</span></span></a></li>
+    <li><a href="/sunum.html?kayit=4"><span class="no">4</span><span class="ad">Küçük kaçak<span class="alt">Az sızan kaçak da ölçülür</span></span></a></li>
+    <li><a href="/sunum.html?kayit=5"><span class="no">5</span><span class="ad">Arızasız gece<span class="alt">Sorun yoksa alarm da yok</span></span></a></li>
+    <li><a href="/sunum.html?kayit=6"><span class="no">6</span><span class="ad">Sakin bildirimi<span class="alt">Sakin karekodla bildirir, ölçüm doğrular</span></span></a></li>
+    <li><a href="/sunum.html?kayit=7"><span class="no">7</span><span class="ad">Rezervuar mı, boru mu?<span class="alt">Kaçağın türü basınç izinden kestirilir</span></span></a></li>
+    <li><a href="/sunum.html?kayit=8"><span class="no">8</span><span class="ad">Yurt gecesi<span class="alt">Kalabalık binada test en sakin saatte</span></span></a></li>
+    <li><a href="/sunum.html?kayit=9"><span class="no">9</span><span class="ad">Pompa yoruluyor<span class="alt">Kaçak değil, basınç tankı arızası</span></span></a></li>
+  </ul>
+
+  <a class="ikinci" href="/site/">Web sitemiz</a>
+
+  <p class="bilgi">Kendi senaryonuzu kurabileceğiniz teknisyen ekranı canlı sunucu ister; finalde canlı gösteriyoruz.</p>
+
+  <footer>Pompa Dedektifi · Pumping Lemma</footer>
+</main>
+</body>
+</html>
